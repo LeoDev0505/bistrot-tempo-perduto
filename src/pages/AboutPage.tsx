@@ -205,7 +205,7 @@ export default function AboutPage() {
               <Reveal delay={0.4}>
                 <div className="mt-12 grid grid-cols-3 gap-8 border-t border-cream/10 pt-10">
                   {[
-                    { value: '20+', label: t('aboutPage.statsLabel1') },
+                    { value: '9+', label: t('aboutPage.statsLabel1') },
                     { value: t('aboutPage.statsValue2'), label: t('aboutPage.statsLabel2') },
                     { value: t('aboutPage.statsValue3'), label: t('aboutPage.statsLabel3') },
                   ].map((stat) => (

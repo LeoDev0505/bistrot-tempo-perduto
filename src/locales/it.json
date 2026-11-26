@@ -50,12 +50,12 @@
       "escargots": {
         "name": "Escargots de Bourgogne",
         "description": "Lumache alla borgognona gratinate nel guscio con burro, aglio e prezzemolo.",
-        "tag": "Dal Mare"
+        "tag": "Terra"
       },
       "baccala": {
         "name": "Baccalà mantecato",
         "description": "Baccalà lavorato ad arte con un filo d'olio d'oliva, servito con un crostino croccante.",
-        "tag": "Pasta Fresca"
+        "tag": "Dal Mare"
       },
       "gamberi": {
         "name": "Crudo di Gamberi Freschi",
@@ -65,7 +65,7 @@
       "cozze": {
         "name": "Sautè di Cozze",
         "description": "Cozze saltate in padella con aglio, prezzemolo, vino bianco e pomodorini, servite con crostino dorato e limone.",
-        "tag": "Dolce"
+        "tag": "Dal Mare"
       }
     }
   },
