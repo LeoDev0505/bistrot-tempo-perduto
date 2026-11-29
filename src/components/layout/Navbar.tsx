@@ -1,19 +1,117 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/lib/constants';
 import { useScrolled } from '@/hooks/useScrolled';
 import { useTranslation } from 'react-i18next';
 
+const menuEase = [0.4, 0, 0.2, 1] as const;
+
+const drawerVariants: Variants = {
+  enter: {
+    opacity: 0,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+  closed: {
+    opacity: 0,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+  open: {
+    opacity: 1,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+};
+
+const drawerContentVariants: Variants = {
+  enter: {
+    y: 4,
+    transition: { duration: 0.55, ease: menuEase, type: 'tween' },
+  },
+  closed: {
+    y: 0,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+  open: {
+    y: 0,
+    transition: { duration: 0.55, ease: menuEase, type: 'tween' },
+  },
+};
+
+const menuTextVariants: Variants = {
+  enter: {
+    opacity: 0,
+    x: 1,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+  closed: {
+    opacity: 0,
+    x: 0,
+    transition: { duration: 0.5, ease: menuEase, type: 'tween' },
+  },
+  open: (index: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      delay: 0.06 + index * 0.04,
+      duration: 0.68,
+      ease: menuEase,
+      type: 'tween',
+    },
+  }),
+};
+
 export function Navbar() {
   const scrolled = useScrolled(40);
   const [open, setOpen] = useState(false);
+  const [scrollLocked, setScrollLocked] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
   
   const { t, i18n } = useTranslation();
   const solid = scrolled || !isHome || open;
+
+  useLayoutEffect(() => {
+    if (!scrollLocked) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const previousRootOverflow = root.style.overflow;
+    const previousRootOverflowX = root.style.overflowX;
+    const previousRootOverflowY = root.style.overflowY;
+    const previousRootOverscroll = root.style.overscrollBehavior;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    const previousBodyStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+
+    root.style.overflowX = 'hidden';
+    root.style.overflowY = 'scroll';
+    root.style.overscrollBehavior = 'none';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+
+    return () => {
+      root.style.overflow = previousRootOverflow;
+      root.style.overflowX = previousRootOverflowX;
+      root.style.overflowY = previousRootOverflowY;
+      root.style.overscrollBehavior = previousRootOverscroll;
+      root.style.scrollBehavior = 'auto';
+      Object.assign(body.style, previousBodyStyles);
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
+  }, [scrollLocked]);
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -25,7 +123,9 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all ${
+          scrollLocked ? 'duration-500 lg:duration-700' : 'duration-700'
+        } ${
           solid
             ? 'bg-espresso-950/85 backdrop-blur-xl border-b border-cream/5'
             : 'bg-transparent'
@@ -87,60 +187,89 @@ export function Navbar() {
                 {t('navbar.book')}
               </Link>
 
-              <button
-                aria-label="Apri menu"
+              <motion.button
+                aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+                aria-expanded={open}
+                aria-controls="mobile-navigation"
                 className="lg:hidden text-cream p-2"
-                onClick={() => setOpen((v) => !v)}
+                onClick={() => {
+                  if (open) {
+                    setOpen(false);
+                    return;
+                  }
+                  setScrollLocked(true);
+                  setOpen(true);
+                }}
               >
-                {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={open ? 'close' : 'open'}
+                    initial={{ opacity: 0, rotate: -45 }}
+                    animate={{ opacity: 1, rotate: 0 }}
+                    exit={{ opacity: 0, rotate: 45 }}
+                    transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1], type: 'tween' }}
+                    className="block"
+                  >
+                    {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.button>
             </div>
           </div>
         </nav>
       </motion.header>
 
       {/* Mobile drawer (Invariato) */}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => {
+        if (!open) setScrollLocked(false);
+      }}>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-40 bg-espresso-950 lg:hidden"
+            initial="enter"
+            animate="open"
+            exit="closed"
+            variants={drawerVariants}
+            className="mobile-menu-viewport fixed inset-x-0 top-0 z-40 touch-none overflow-hidden overscroll-none bg-espresso-950 lg:hidden"
+            id="mobile-navigation"
           >
-            <div className="flex h-full flex-col items-center justify-center gap-8">
-              {NAV_LINKS.map((link, i) => (
-                <motion.div
-                  key={link.to}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.08, duration: 0.6 }}
-                >
-                  <NavLink
-                    to={link.to}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      `font-serif text-3xl transition-colors duration-500 ${
-                        isActive ? 'text-amber-gold' : 'text-cream hover:text-amber-gold'
-                      }`
-                    }
+            <motion.div
+              variants={drawerContentVariants}
+              className="flex min-h-full flex-col items-center pt-20 pb-24 md:pt-24"
+            >
+              <nav
+                aria-label="Navigazione mobile"
+                className="mt-12 flex flex-col items-center gap-8"
+              >
+                {NAV_LINKS.map((link, i) => (
+                  <motion.div
+                    key={link.to}
+                    custom={i}
+                    variants={menuTextVariants}
                   >
-                     {t(`navbar.links.${link.to.replace('/', '') || 'home'}`, link.label)}
-                  </NavLink>
-                </motion.div>
-              ))}
+                    <NavLink
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        `font-serif text-3xl transition-colors duration-500 ${
+                          isActive ? 'text-amber-gold' : 'text-cream hover:text-amber-gold'
+                        }`
+                      }
+                    >
+                      {t(`navbar.links.${link.to.replace('/', '') || 'home'}`, link.label)}
+                    </NavLink>
+                  </motion.div>
+                ))}
+              </nav>
               
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + NAV_LINKS.length * 0.08, duration: 0.6 }}
-                className="flex flex-col items-center gap-6"
+                custom={NAV_LINKS.length}
+                variants={menuTextVariants}
+                className="mt-12 flex flex-col items-center gap-6"
               >
                 <Link
                   to="/reservations"
                   onClick={() => setOpen(false)}
-                  className="mt-4 inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.2em] border border-amber-gold text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500"
+                  className="inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.2em] border border-amber-gold text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500"
                 >
                   {t('navbar.bookTable')}
                 </Link>
@@ -153,14 +282,13 @@ export function Navbar() {
               </motion.div>
 
               <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="absolute bottom-10 text-xs tracking-[0.2em] uppercase text-cream/40 text-center px-6"
+                custom={NAV_LINKS.length + 1}
+                variants={menuTextVariants}
+                className="mt-8 text-xs tracking-[0.2em] uppercase text-cream/40 text-center px-6"
               >
                 {t('navbar.tagline')}
               </motion.p>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

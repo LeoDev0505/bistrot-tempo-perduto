@@ -43,10 +43,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-cream text-shadow-strong leading-[0.95] max-w-5xl"
+          className="home-hero-title font-serif font-medium text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-cream text-shadow-strong leading-[0.95] max-w-5xl"
         >
           {t('hero.title')}
-          <span className="block font-serif italic text-amber-light/90 mt-2">
+          <span className="home-hero-subtitle block font-serif italic text-amber-light/90 mt-2">
             {t('hero.subtitle')}
           </span>
         </motion.h1>
@@ -55,7 +55,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 max-w-xl text-base md:text-lg text-cream/70 leading-relaxed font-light"
+          className="mt-8 max-w-xl text-base md:text-lg text-cream/95 text-shadow-soft leading-relaxed font-normal"
         >
           {t('hero.description')}
         </motion.p>
