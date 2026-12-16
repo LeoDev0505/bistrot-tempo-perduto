@@ -1,5 +1,3 @@
-import { IMAGE } from '@/lib/constants';
-
 export interface MenuItem {
   id: string;
   name: { it: string; en: string; fr: string };

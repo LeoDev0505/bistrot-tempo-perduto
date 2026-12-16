@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
@@ -65,6 +65,8 @@ export function Navbar() {
   const scrolled = useScrolled(40);
   const [open, setOpen] = useState(false);
   const [scrollLocked, setScrollLocked] = useState(false);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+  const mobileNavigation = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const isHome = location.pathname === '/';
   
@@ -113,6 +115,34 @@ export function Navbar() {
     };
   }, [scrollLocked]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    function handleMenuKey(event: KeyboardEvent) {
+      const toggle = mobileToggle.current;
+      const menu = mobileNavigation.current;
+      if (!toggle?.getClientRects().length || !menu) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      }
+
+      if (event.key === 'Tab') {
+        const items = [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+        const current = items.findIndex((item) => item === document.activeElement);
+        if (event.shiftKey ? current <= 0 : current === -1 || current === items.length - 1) {
+          event.preventDefault();
+          (event.shiftKey ? items[items.length - 1] : toggle).focus();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleMenuKey);
+    return () => document.removeEventListener('keydown', handleMenuKey);
+  }, [open]);
+
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
   };
@@ -131,7 +161,7 @@ export function Navbar() {
             : 'bg-transparent'
         }`}
       >
-        <nav className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-16">
+        <nav aria-label={t('navbar.navigationLabel')} className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-16">
           {/* Aggiunto "relative" al contenitore padre */}
           <div className="relative flex h-20 md:h-24 items-center justify-between gap-4">
             
@@ -188,7 +218,8 @@ export function Navbar() {
               </Link>
 
               <motion.button
-                aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+                ref={mobileToggle}
+                aria-label={t(open ? 'navbar.closeMenu' : 'navbar.openMenu')}
                 aria-expanded={open}
                 aria-controls="mobile-navigation"
                 className="lg:hidden text-cream p-2"
@@ -225,6 +256,7 @@ export function Navbar() {
       }}>
         {open && (
           <motion.div
+            ref={mobileNavigation}
             initial="enter"
             animate="open"
             exit="closed"
@@ -237,7 +269,7 @@ export function Navbar() {
               className="flex min-h-full flex-col items-center pt-20 pb-24 md:pt-24"
             >
               <nav
-                aria-label="Navigazione mobile"
+                aria-label={t('navbar.mobileNavigationLabel')}
                 className="mt-12 flex flex-col items-center gap-8"
               >
                 {NAV_LINKS.map((link, i) => (

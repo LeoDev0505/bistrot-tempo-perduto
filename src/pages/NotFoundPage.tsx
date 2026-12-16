@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { ButtonLink } from '@/components/ui/Button';
-import { IMAGE } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
 
 export default function NotFoundPage() {
@@ -8,15 +7,7 @@ export default function NotFoundPage() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={IMAGE.atmosphereCandle}
-          alt=""
-          className="h-full w-full object-cover"
-          loading="eager"
-        />
-        <div className="absolute inset-0 bg-espresso-950/80" />
-      </div>
+      <div className="absolute inset-0 bg-espresso-950/80" />
 
       <div className="relative z-10 text-center px-6 max-w-2xl">
         <motion.p

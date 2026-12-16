@@ -6,11 +6,10 @@ import { SmartImage } from '@/components/ui/SmartImage';
 import { IMAGE, RESTAURANT } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
 
-// Inline image URLs for the atmosphere strip (gallery page removed).
 const STRIP_IMAGES = [
-  '/images/sociality.jpg',
-  '/images/candle.png',
-  '/images/musicista.jpeg',
+  { src: '/images/sociality.jpg', altKey: 'aboutPage.guestsAlt' },
+  { src: '/images/candle.png', altKey: 'aboutPage.candleAlt' },
+  { src: '/images/musicista.jpeg', altKey: 'aboutPage.musicianAlt' },
 ];
 
 export default function AboutPage() {
@@ -32,8 +31,8 @@ export default function AboutPage() {
               <Reveal>
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <SmartImage
-                    src="images/vanessa.jpg"
-                    alt="Lo chef al lavoro"
+                    src="/images/vanessa.jpg"
+                    alt={t('aboutPage.portraitAlt')}
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -117,7 +116,7 @@ export default function AboutPage() {
       <section className="relative h-[80vh] min-h-[500px] overflow-hidden bg-charcoal-dark">
         <SmartImage
           src={IMAGE.atmosphereCandle}
-          alt="Atmosfera intima con candele"
+          alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-espresso-950/55" />
@@ -146,7 +145,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <SmartImage
                     src="/images/inside.jpeg"
-                    alt="Pasta fresca ispirata alla tradizione franco-ligure"
+                    alt={t('aboutPage.interiorAlt')}
                     className="h-full w-full object-cover transition-transform duration-[1.5s] hover:scale-105"
                   />
                 </div>
@@ -226,7 +225,7 @@ export default function AboutPage() {
               <div className="group relative aspect-[4/3] md:aspect-[16/10] overflow-hidden">
                 <SmartImage
                   src="/images/pescatori.jpeg"
-                  alt="Pesce fresco della pesca del giorno"
+                  alt={t('aboutPage.harborAlt')}
                   className="h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/60 to-transparent pointer-events-none" />
@@ -314,7 +313,7 @@ export default function AboutPage() {
       <section className="relative py-24 md:py-32 bg-espresso-950 grain-overlay">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-16">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-            {STRIP_IMAGES.map((src, i) => (
+            {STRIP_IMAGES.map(({ src, altKey }, i) => (
               <Reveal key={src} delay={i * 0.1} y={30}>
                 <div
                   className={`relative overflow-hidden aspect-square transition-all ${
@@ -323,7 +322,7 @@ export default function AboutPage() {
                 >
                   <SmartImage
                     src={src}
-                    alt="Atmosfera del bistrot"
+                    alt={t(altKey)}
                     className="h-full w-full object-cover transition-transform duration-[1.5s] hover:scale-105"
                   />
                 </div>

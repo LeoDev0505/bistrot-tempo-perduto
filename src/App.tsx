@@ -13,6 +13,7 @@ const MenuPage = lazy(() => import('@/pages/MenuPage'));
 const WinePage = lazy(() => import('@/pages/WinePage'));
 const ReservationsPage = lazy(() => import('@/pages/ReservationsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
+const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 function PageLoader() {
@@ -49,6 +50,7 @@ function App() {
                 <Route path="/wine" element={<WinePage />} />
                 <Route path="/reservations" element={<ReservationsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

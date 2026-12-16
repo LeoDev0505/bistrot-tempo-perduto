@@ -1,5 +1,44 @@
 {
+  "privacy": {
+    "title": "Informativa privacy",
+    "controller": {
+      "heading": "Titolare e contatti privacy",
+      "body": "La titolare del trattamento è {{controller}}, per l’impresa individuale {{legalName}}, con sede legale in {{registeredOffice}}. Partita IVA {{vatNumber}}, {{registration}}. Per esercitare i tuoi diritti puoi scrivere all’indirizzo qui sotto."
+    },
+    "hosting": {
+      "heading": "Navigazione e hosting",
+      "body": "Il sito è ospitato su Netlify. Per consegnare le pagine Netlify tratta dati di connessione, come l’indirizzo IP e la risorsa richiesta. Observability mostra dati tecnici sulle richieste HTTP, come percorso, esito e tempi di risposta, per monitorare il funzionamento e diagnosticare problemi. La base giuridica è il legittimo interesse a mantenere il sito funzionante e sicuro (art. 6, par. 1, lett. f, GDPR). Nel piano Free la dashboard mostra le ultime 24 ore di dati. Log Drains, Web Analytics e Real User Monitoring sono disattivati."
+    },
+    "contact": {
+      "heading": "Contatti e prenotazioni",
+      "body": "Il personale incaricato del Bistrot gestisce le richieste esclusivamente tramite telefono, WhatsApp ed email e annota le prenotazioni in un registro cartaceo. Tratta i recapiti, i dettagli della prenotazione e le altre informazioni che comunichi per rispondere o fornire il servizio. Per le prenotazioni si applica l’art. 6, par. 1, lett. b, GDPR. Per le richieste informative generiche la base giuridica è il legittimo interesse a rispondere (lett. f). Il conferimento è facoltativo. Senza i dati necessari può risultare impossibile rispondere o gestire la prenotazione. I vecchi moduli Netlify sono stati eliminati, il rilevamento è disattivato e il sito non usa Supabase."
+    },
+    "maps": {
+      "heading": "Google Maps",
+      "body": "Google Maps si carica in Contatti soltanto dopo il tuo consenso esplicito (art. 6, par. 1, lett. a, GDPR). L’attivazione invia a Google dati di connessione, come l’indirizzo IP. Puoi revocare il consenso disattivando la mappa con il pulsante nel riquadro. La scelta vale soltanto per la visita corrente alla pagina. I collegamenti esterni per mappa e indicazioni sono sempre disponibili."
+    },
+    "cookies": {
+      "heading": "Cookie e strumenti analoghi",
+      "body": "Il sito serve font e immagini dal proprio dominio. Non usa Google Analytics, Google Tag Manager o Meta Pixel. Lingua e scelta sulla mappa non sono salvate in cookie o nella memoria del browser. Google può usare cookie o strumenti simili dopo l’attivazione della mappa."
+    },
+    "details": {
+      "heading": "Destinatari, trasferimenti e conservazione",
+      "body": "Netlify tratta i dati di hosting per conto della titolare secondo l’accordo sul trattamento previsto dalle condizioni Self-Serve. Il Bistrot usa account personali per Gmail e WhatsApp. Google per Gmail e per Maps, quando la mappa è attivata, e WhatsApp Ireland Limited per WhatsApp trattano i dati per fornire i propri servizi secondo le rispettive informative. I fornitori possono trattare dati fuori dallo Spazio economico europeo. L’accordo Netlify prevede l’EU–US Data Privacy Framework per i trasferimenti coperti e le clausole contrattuali standard dell’UE nei casi previsti. Google e WhatsApp indicano decisioni di adeguatezza, incluso il Data Privacy Framework per i trasferimenti coperti, e clausole contrattuali standard ove applicabili. Il Bistrot conserva registro e messaggi per il tempo necessario a gestire la prenotazione ed eventuali richieste successive o contestazioni, e le altre richieste fino alla loro gestione. I log sono usati per il tempo necessario a sicurezza e diagnosi, entro la finestra disponibile in Observability. Restano salvi gli eventuali obblighi di legge."
+    },
+    "rights": {
+      "heading": "Diritti",
+      "body": "Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati, oppure opporti al trattamento. Puoi inoltre chiedere informazioni sulle garanzie dei trasferimenti e su come ottenerne copia. Usa il recapito privacy indicato sopra. Puoi revocare il consenso in ogni momento senza pregiudicare il trattamento già effettuato e presentare un reclamo a un’autorità di controllo. Il sito non adotta decisioni automatizzate sulle prenotazioni."
+    },
+    "googleLink": "Informativa sulla privacy di Google",
+    "authorityLink": "Garante per la protezione dei dati personali",
+    "whatsappLink": "Informativa WhatsApp",
+    "netlifyLink": "Accordo sul trattamento dei dati di Netlify"
+  },
   "navbar": {
+    "navigationLabel": "Menu di navigazione",
+    "mobileNavigationLabel": "Navigazione mobile",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
     "links": {
       "home": "La Casa",
       "about": "Chi Siamo",
@@ -12,6 +51,7 @@
     "tagline": "Dove il tempo rallenta e ogni cena diventa un ricordo."
   },
   "hero": {
+    "imageAlt": "Tavola apparecchiata con piatti e calici",
     "location": "Imperia · Liguria · Dal 2017",
     "title": "Il Bistrot",
     "subtitle": "del Tempo Perduto",
@@ -21,6 +61,7 @@
     "scroll": "Scopri"
   },
   "aboutPreview": {
+    "imageAlt": "Interno del Bistrot con un tavolo apparecchiato",
     "label": "La Casa",
     "title": "Un luogo dove il tempo",
     "titleItalic": "si ferma a tavola",
@@ -80,6 +121,10 @@
     "button": "Esplora la Cantina"
   },
   "footer": {
+    "privacy": "Informativa privacy e cookie",
+    "credit": "Sito realizzato da",
+    "creditLink": "Sito realizzato da Leonardo Lunardi su Instagram (si apre in una nuova scheda)",
+    "vat": "Partita IVA {{value}}",
     "description": "Un angolo di Francia nel cuore della Liguria, dove il tempo si ferma e il sapore resta.",
     "explore": "Esplora",
     "reservations": "Prenotazioni",
@@ -95,6 +140,12 @@
     { "days": "Venerdì — Domenica", "time": "12:00 — 14:30 · 19:00 — 22:00" }
   ],
   "aboutPage": {
+    "portraitAlt": "Ritratto tra i fiori",
+    "interiorAlt": "Sala del Bistrot con le tavole apparecchiate",
+    "harborAlt": "Barche da pesca nel porto di Imperia",
+    "guestsAlt": "Ospiti riuniti intorno a un tavolo del Bistrot",
+    "candleAlt": "Candele davanti a uno specchio",
+    "musicianAlt": "Musicista che suona il violino al Bistrot",
     "heroEyebrow": "La Casa",
     "heroTitle": "Una storia di tempo e di gusti",
     "originsLabel": "Le Origini",
@@ -160,6 +211,9 @@
     "ctaBtnMenu": "Vedi il Menù"
   },
   "contactPage": {
+    "mapNotice": "Se acconsenti, caricheremo una mappa di Google. Google riceverà dati di connessione come il tuo indirizzo IP e potrà usare cookie o strumenti simili. Puoi disattivare la mappa in qualsiasi momento.",
+    "mapEnable": "Consenti e carica Google Maps",
+    "mapDisable": "Disattiva Google Maps",
     "heroEyebrow": "Contatti",
     "heroTitle": "Vieni a trovarci",
     "heroDescription": "Siamo nel cuore di Imperia, a pochi passi dal porto. Per qualsiasi richiesta — prenotazioni, eventi privati, cene di lavoro — siamo a tua disposizione.",
@@ -199,7 +253,7 @@
     "title": "Prenota Direttamente",
     "callLabel": "Chiamaci",
     "whatsappLabel": "Scrivici su WhatsApp",
-    "emailLabel": "Invia una Email / PEC",
+    "emailLabel": "Invia un’email",
     "hoursLabel": "Orari di Apertura",
     "contactsLabel": "Contatti Diretti",
     "quote": "«Il tempo perduto è il tempo più bello.»"

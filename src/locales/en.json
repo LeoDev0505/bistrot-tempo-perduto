@@ -1,5 +1,44 @@
 {
+  "privacy": {
+    "title": "Privacy Policy",
+    "controller": {
+      "heading": "Controller and privacy contact",
+      "body": "The controller is {{controller}}, for the sole proprietorship {{legalName}}, with its registered office at {{registeredOffice}}. VAT number {{vatNumber}}, {{registration}}. Use the email address below to exercise your rights."
+    },
+    "hosting": {
+      "heading": "Browsing and hosting",
+      "body": "Netlify hosts the site and processes connection data, such as your IP address and the requested resource, to serve the pages. Observability displays technical HTTP request data such as the path, outcome and response times to monitor service operation and diagnose problems. The legal basis is the legitimate interest in keeping the site secure and operational (Article 6(1)(f) GDPR). The Free plan dashboard displays the past 24 hours of data. Log Drains, Web Analytics and Real User Monitoring are disabled."
+    },
+    "contact": {
+      "heading": "Contact and reservations",
+      "body": "Authorised Bistrot staff handle requests exclusively by phone, WhatsApp and email and record bookings in a paper register. They process the contact details, booking details and other information you provide to respond or deliver the service. Bookings are handled under Article 6(1)(b) GDPR. For general enquiries, the legal basis is the legitimate interest in responding (point (f)). Providing data is optional. Without the information needed, we may be unable to respond or handle your booking. The old Netlify forms were deleted, form detection is disabled, and the site does not use Supabase."
+    },
+    "maps": {
+      "heading": "Google Maps",
+      "body": "Google Maps loads on the Contact page only after you explicitly consent (Article 6(1)(a) GDPR). Activating it sends connection data, such as your IP address, to Google. You can withdraw consent by turning off the map using the button in the map panel. Your choice applies only to the current visit to that page. External map and directions links are always available."
+    },
+    "cookies": {
+      "heading": "Cookies and similar technologies",
+      "body": "The site serves fonts and images from its own domain. It does not use Google Analytics, Google Tag Manager or Meta Pixel. Language and map choices are not saved in cookies or browser storage. Google may use cookies or similar technologies after the map is activated."
+    },
+    "details": {
+      "heading": "Recipients, transfers and retention",
+      "body": "Netlify processes hosting data on the controller’s behalf under the data processing agreement in its Self-Serve terms. The Bistrot uses personal accounts for Gmail and WhatsApp. Google for Gmail and for Maps when the map is activated, and WhatsApp Ireland Limited for WhatsApp, process data to provide their own services under their respective privacy policies. Providers may process data outside the European Economic Area. Netlify’s agreement provides for the EU–US Data Privacy Framework for covered transfers and EU standard contractual clauses where applicable. Google and WhatsApp describe adequacy decisions, including the Data Privacy Framework for covered transfers, and standard contractual clauses where applicable. The Bistrot keeps the register and messages for as long as needed to handle the booking and any follow-up enquiries or disputes, and other enquiries until resolved. Logs are used for as long as needed for security and troubleshooting within the window available in Observability. Applicable legal obligations remain in effect."
+    },
+    "rights": {
+      "heading": "Your rights",
+      "body": "Where provided by the GDPR, you can request access, rectification, erasure, restriction or portability, or object to processing. You can also ask about transfer safeguards and how to obtain a copy. Use the privacy contact above. You can withdraw consent at any time without affecting prior processing and lodge a complaint with a supervisory authority. The site makes no automated decisions about bookings."
+    },
+    "googleLink": "Google Privacy Policy",
+    "authorityLink": "Italian data protection authority",
+    "whatsappLink": "WhatsApp Privacy Policy",
+    "netlifyLink": "Netlify Data Processing Agreement"
+  },
   "navbar": {
+    "navigationLabel": "Navigation menu",
+    "mobileNavigationLabel": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "links": {
       "home": "Home",
       "about": "About us",
@@ -12,6 +51,7 @@
     "tagline": "Where time slows down and every dinner becomes a memory."
   },
   "hero": {
+    "imageAlt": "A table set with plates and wine glasses",
     "location": "Imperia · Liguria · Since 2017",
     "title": "Il Bistrot",
     "subtitle": "del Tempo Perduto",
@@ -21,6 +61,7 @@
     "scroll": "Discover"
   },
   "aboutPreview": {
+    "imageAlt": "Inside the Bistrot with a set table",
     "label": "Our Home",
     "title": "A place where time",
     "titleItalic": "stands still at the table",
@@ -80,6 +121,10 @@
     "button": "Explore the Cellar"
   },
   "footer": {
+    "privacy": "Privacy and Cookie Policy",
+    "credit": "Website by",
+    "creditLink": "Website by Leonardo Lunardi on Instagram (opens in a new tab)",
+    "vat": "VAT number {{value}}",
     "description": "A corner of France in the heart of Liguria, where time stands still and flavor remains.",
     "explore": "Explore",
     "reservations": "Reservations",
@@ -95,6 +140,12 @@
     { "days": "Friday — Sunday", "time": "12:00 — 14:30 · 19:00 — 22:00" }
   ],
   "aboutPage": {
+    "portraitAlt": "Portrait framed by flowers",
+    "interiorAlt": "The Bistrot dining room with set tables",
+    "harborAlt": "Fishing boats in the port of Imperia",
+    "guestsAlt": "Guests gathered around a table at the Bistrot",
+    "candleAlt": "Candles in front of a mirror",
+    "musicianAlt": "A musician playing the violin at the Bistrot",
     "heroEyebrow": "Our Home",
     "heroTitle": "A story of time and flavors",
     "originsLabel": "The Origins",
@@ -160,6 +211,9 @@
     "ctaBtnMenu": "See the Menu"
   },
   "contactPage": {
+    "mapNotice": "If you consent, we will load a map from Google. Google will receive connection data such as your IP address and may use cookies or similar technologies. You can turn the map off at any time.",
+    "mapEnable": "Consent and load Google Maps",
+    "mapDisable": "Turn off Google Maps",
     "heroEyebrow": "Contact",
     "heroTitle": "Come visit us",
     "heroDescription": "We are in the heart of Imperia, a few steps from the port. For any request — reservations, private events, business dinners — we are at your disposal.",
@@ -199,7 +253,7 @@
     "title": "Book Directly",
     "callLabel": "Call us",
     "whatsappLabel": "Write to us on WhatsApp",
-    "emailLabel": "Send an Email / PEC",
+    "emailLabel": "Send an email",
     "hoursLabel": "Opening Hours",
     "contactsLabel": "Direct Contacts",
     "quote": "«Lost time is the most beautiful time.»"
