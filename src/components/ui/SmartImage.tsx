@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 interface SmartImageProps {
-  src: string;
+  src: string | null;
   alt: string;
   className?: string;
   eager?: boolean;
@@ -23,11 +23,11 @@ export function SmartImage({
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div
-        role="img"
-        aria-label={alt}
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
         className={`${className} bg-gradient-to-br from-espresso-800 via-espresso-900 to-espresso-950`}
       />
     );

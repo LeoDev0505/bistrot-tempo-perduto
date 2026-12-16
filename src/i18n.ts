@@ -5,6 +5,10 @@ import itTranslation from './locales/it.json';
 import enTranslation from './locales/en.json';
 import frTranslation from './locales/fr.json';
 
+i18n.on('languageChanged', (language) => {
+  document.documentElement.lang = language;
+});
+
 i18n
   .use(initReactI18next)
   .init({

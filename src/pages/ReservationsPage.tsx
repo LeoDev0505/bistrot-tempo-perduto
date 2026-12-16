@@ -66,9 +66,9 @@ export default function ReservationsPage() {
                   </div>
                 </a>
 
-                {/* Card Email / PEC */}
+                {/* Card Email */}
                 <a
-                  href="mailto:ilbistrotdeltempoperduto@pec.it"
+                  href={RESTAURANT.emailHref}
                   className="group flex flex-col sm:flex-row sm:items-center gap-6 p-8 border border-amber-gold/20 bg-charcoal-dark hover:border-amber-gold/50 transition-all duration-500"
                 >
                   <div className="w-14 h-14 shrink-0 flex items-center justify-center border border-amber-gold/30 rounded-full text-amber-gold group-hover:scale-110 group-hover:bg-amber-gold/10 transition-all duration-500">

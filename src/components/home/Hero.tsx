@@ -13,7 +13,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <SmartImage
           src={IMAGE.heroMain}
-          alt="Sala da pranzo illuminata da candele"
+          alt={t('hero.imageAlt')}
           className="h-full w-full object-cover"
           eager
           fetchPriority="high"

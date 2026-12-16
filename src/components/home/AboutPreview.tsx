@@ -2,7 +2,6 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { SmartImage } from '@/components/ui/SmartImage';
-import { IMAGE } from '@/lib/constants';
 import { useTranslation } from 'react-i18next';
 
 export function AboutPreview() {
@@ -18,7 +17,7 @@ export function AboutPreview() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <SmartImage
                   src="/images/sala.jpg"
-                  alt="L'interno del bistrot illuminato da candele"
+                  alt={t('aboutPreview.imageAlt')}
                   className="h-full w-full object-cover transition-transform duration-[1.5s] ease-out hover:scale-105"
                 />
               </div>

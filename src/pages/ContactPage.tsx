@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
@@ -10,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function ContactPage() {
   const { t } = useTranslation();
+  const [mapEnabled, setMapEnabled] = useState(false);
 
   return (
     <>
@@ -113,17 +115,38 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Reveal y={40}>
                 <div className="relative h-[400px] md:h-[500px] lg:h-full lg:min-h-[600px] overflow-hidden border border-cream/10 bg-charcoal-dark">
-                <iframe
-                      title={t('contactPage.mapTitle')}
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.3900249539343!2d8.037149!3d43.886026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d26ce37beea121%3A0x6b107b30932bc6e7!2sPiazza%20Nino%20Bixio%2C%2018100%20Imperia%20IM!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit"
-                      className="absolute top-0 left-0 w-full h-full"
-                      style={{ border: 0, filter: 'grayscale(0.4) contrast(0.95) brightness(0.85)' }}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      allowFullScreen
-                    />
-                  {/* Subtle overlay to harmonize the map with the dark theme */}
-                  <div className="pointer-events-none absolute inset-0 bg-espresso-950/20" />
+                  {mapEnabled && (
+                    <>
+                      <iframe
+                        title={t('contactPage.mapTitle')}
+                        src={RESTAURANT.mapEmbedSrc}
+                        className="absolute top-0 left-0 w-full h-full"
+                        style={{ border: 0, filter: 'grayscale(0.4) contrast(0.95) brightness(0.85)' }}
+                        loading="lazy"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-espresso-950/20" />
+                    </>
+                  )}
+                  <div className={mapEnabled
+                    ? 'absolute top-16 right-4 md:top-4'
+                    : 'absolute inset-x-0 top-0 bottom-28 flex flex-col items-center justify-center gap-5 px-6 text-center'}
+                  >
+                    {!mapEnabled && (
+                      <p id="map-notice" className="max-w-sm text-sm leading-relaxed text-cream/80">
+                        {t('contactPage.mapNotice')}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      aria-describedby={mapEnabled ? undefined : 'map-notice'}
+                      onClick={() => setMapEnabled(enabled => !enabled)}
+                      className="border border-amber-gold/50 bg-espresso-950 px-4 py-2 text-xs uppercase tracking-[0.2em] text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-colors"
+                    >
+                      {t(mapEnabled ? 'contactPage.mapDisable' : 'contactPage.mapEnable')}
+                    </button>
+                  </div>
 
                   {/* Directions + Open in map buttons */}
                   <div className="absolute bottom-4 right-4 flex flex-col sm:flex-row gap-2">

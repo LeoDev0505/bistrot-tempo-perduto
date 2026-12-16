@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { NAV_LINKS, RESTAURANT } from '@/lib/constants';
+import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { BUSINESS_DETAILS, NAV_LINKS, RESTAURANT } from '@/lib/constants';
 import { OpeningHours } from '@/components/ui/OpeningHours';
 import { useTranslation } from 'react-i18next';
 
 export function Footer() {
   const { t } = useTranslation();
+  const { legalName, vatNumber, registeredOffice, registration } = BUSINESS_DETAILS;
 
   return (
     <footer className="bg-espresso-950 border-t border-cream/5 grain-overlay">
@@ -111,15 +112,47 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-cream/5 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <p className="text-xs text-cream/40 tracking-wide">
-            © {new Date().getFullYear()} {RESTAURANT.name}. {t('footer.rights')}
-          </p>
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-            <span className="text-xs text-cream/40">
-              {t('footer.location')}
-            </span>
+        <div className="mt-16 border-t border-cream/5 pt-9 text-center md:pt-12">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-balance font-serif text-2xl leading-tight text-cream md:text-3xl">
+              {legalName}
+            </p>
+            <p className="mt-3 text-balance text-sm leading-relaxed text-cream/80">
+              {registeredOffice}
+            </p>
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm leading-relaxed text-cream/80">
+              <span>{t('footer.vat', { value: vatNumber })}</span>
+              <span aria-hidden="true" className="text-amber-light/70">·</span>
+              <span>{registration}</span>
+            </p>
+            <Link
+              to="/privacy"
+              className="mt-4 inline-block rounded-sm px-1 py-2 text-sm text-amber-light underline decoration-amber-gold/60 underline-offset-4 hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-amber-gold"
+            >
+              {t('footer.privacy')}
+            </Link>
+          </div>
+          <div className="mx-auto mt-6 max-w-2xl border-t border-amber-gold/20 pt-7 md:mt-8 md:pt-8">
+            <a
+              href="https://www.instagram.com/leo__lunardi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('footer.creditLink')}
+              className="group inline-flex max-w-full items-center gap-3 rounded-sm text-left text-cream/90 hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-amber-gold md:gap-4"
+            >
+              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-sm border border-amber-gold/50 font-serif text-2xl leading-none text-amber-light group-hover:border-amber-light md:h-14 md:w-14 md:text-3xl">
+                2L
+              </span>
+              <span>
+                <span className="block text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-cream/75">{t('footer.credit')}</span>
+                <span className="block font-serif text-2xl font-medium leading-tight md:text-[1.75rem]">Leonardo Lunardi</span>
+              </span>
+              <Instagram aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-amber-light/85" />
+            </a>
+            <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs leading-relaxed text-cream/65">
+              <span>{t('footer.location')}</span>
+              <span>© {new Date().getFullYear()} {RESTAURANT.name}. {t('footer.rights')}</span>
+            </div>
           </div>
         </div>
       </div>

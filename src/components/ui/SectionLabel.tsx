@@ -16,7 +16,6 @@ export function SectionLabel({
   className = '',
 }: SectionLabelProps) {
   const alignment = align === 'center' ? 'items-center' : 'items-start';
-  const ruleClass = align === 'center' ? 'mx-auto' : '';
   return (
     <Reveal>
       <div className={`flex flex-col gap-4 ${alignment} ${className}`}>
