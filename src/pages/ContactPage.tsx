@@ -114,9 +114,9 @@ export default function ContactPage() {
             {/* Map column */}
             <div className="lg:col-span-7">
               <Reveal y={40}>
-                <div className="relative h-[400px] md:h-[500px] lg:h-full lg:min-h-[600px] overflow-hidden border border-cream/10 bg-charcoal-dark">
+                <div className={`relative h-[400px] md:h-[500px] lg:h-full lg:min-h-[600px] overflow-hidden border border-cream/10 bg-charcoal-dark ${mapEnabled ? 'max-md:flex max-md:flex-col max-md:bg-espresso-950' : ''}`}>
                   {mapEnabled && (
-                    <>
+                    <div className="absolute inset-0 max-md:relative max-md:flex-1">
                       <iframe
                         title={t('contactPage.mapTitle')}
                         src={RESTAURANT.mapEmbedSrc}
@@ -127,10 +127,10 @@ export default function ContactPage() {
                         allowFullScreen
                       />
                       <div className="pointer-events-none absolute inset-0 bg-espresso-950/20" />
-                    </>
+                    </div>
                   )}
                   <div className={mapEnabled
-                    ? 'absolute top-16 right-4 md:top-4'
+                    ? 'max-md:order-first max-md:flex max-md:justify-center md:absolute md:top-4 md:right-4'
                     : 'absolute inset-x-0 top-0 bottom-28 flex flex-col items-center justify-center gap-5 px-6 text-center'}
                   >
                     {!mapEnabled && (
@@ -142,19 +142,19 @@ export default function ContactPage() {
                       type="button"
                       aria-describedby={mapEnabled ? undefined : 'map-notice'}
                       onClick={() => setMapEnabled(enabled => !enabled)}
-                      className="border border-amber-gold/50 bg-espresso-950 px-4 py-2 text-xs uppercase tracking-[0.2em] text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-colors"
+                      className={`border border-amber-gold/50 bg-espresso-950 px-4 py-2 text-xs uppercase tracking-[0.2em] text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-colors ${mapEnabled ? 'max-md:min-h-11 max-md:border-transparent max-md:px-3 max-md:text-[10px] max-md:tracking-[0.16em] max-md:hover:bg-amber-gold/10 max-md:hover:text-amber-gold' : ''}`}
                     >
                       {t(mapEnabled ? 'contactPage.mapDisable' : 'contactPage.mapEnable')}
                     </button>
                   </div>
 
                   {/* Directions + Open in map buttons */}
-                  <div className="absolute bottom-4 right-4 flex flex-col sm:flex-row gap-2">
+                  <div className={`absolute bottom-4 right-4 flex flex-col sm:flex-row gap-2 ${mapEnabled ? 'max-md:static max-md:grid max-md:grid-cols-2 max-md:p-2' : ''}`}>
                     <a
                       href={RESTAURANT.mapDirectionsLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-amber-gold text-espresso-950 px-4 py-2 text-xs uppercase tracking-[0.2em] hover:bg-amber-light transition-all duration-500"
+                      className={`inline-flex items-center gap-2 bg-amber-gold text-espresso-950 px-4 py-2 text-xs uppercase tracking-[0.2em] hover:bg-amber-light transition-all duration-500 ${mapEnabled ? 'max-md:min-h-11 max-md:justify-center max-md:px-2 max-md:text-center max-md:text-[10px] max-md:leading-tight max-md:tracking-[0.12em]' : ''}`}
                     >
                       <MapPin className="w-3.5 h-3.5" />
                       {t('contactPage.directionsBtn')}
@@ -163,7 +163,7 @@ export default function ContactPage() {
                       href={RESTAURANT.mapLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-espresso-950/80 backdrop-blur-sm border border-amber-gold/30 px-4 py-2 text-xs uppercase tracking-[0.2em] text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500"
+                      className={`inline-flex items-center gap-2 bg-espresso-950/80 backdrop-blur-sm border border-amber-gold/30 px-4 py-2 text-xs uppercase tracking-[0.2em] text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500 ${mapEnabled ? 'max-md:min-h-11 max-md:justify-center max-md:px-2 max-md:text-center max-md:text-[10px] max-md:leading-tight max-md:tracking-[0.12em]' : ''}`}
                     >
                       {t('contactPage.openMapBtn')}
                     </a>

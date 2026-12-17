@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
@@ -65,6 +65,7 @@ export function Navbar() {
   const scrolled = useScrolled(40);
   const [open, setOpen] = useState(false);
   const [scrollLocked, setScrollLocked] = useState(false);
+  const resetScrollOnUnlock = useRef(false);
   const mobileToggle = useRef<HTMLButtonElement>(null);
   const mobileNavigation = useRef<HTMLDivElement>(null);
   const location = useLocation();
@@ -110,7 +111,8 @@ export function Navbar() {
       root.style.overscrollBehavior = previousRootOverscroll;
       root.style.scrollBehavior = 'auto';
       Object.assign(body.style, previousBodyStyles);
-      window.scrollTo(0, scrollY);
+      window.scrollTo(0, resetScrollOnUnlock.current ? 0 : scrollY);
+      resetScrollOnUnlock.current = false;
       root.style.scrollBehavior = previousScrollBehavior;
     };
   }, [scrollLocked]);
@@ -145,6 +147,17 @@ export function Navbar() {
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
+  };
+
+  const handleMobileLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.currentTarget.pathname !== location.pathname &&
+      event.button === 0 &&
+      !event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey
+    ) {
+      resetScrollOnUnlock.current = true;
+    }
+    setOpen(false);
   };
 
   return (
@@ -280,7 +293,7 @@ export function Navbar() {
                   >
                     <NavLink
                       to={link.to}
-                      onClick={() => setOpen(false)}
+                      onClick={handleMobileLinkClick}
                       className={({ isActive }) =>
                         `font-serif text-3xl transition-colors duration-500 ${
                           isActive ? 'text-amber-gold' : 'text-cream hover:text-amber-gold'
@@ -300,7 +313,7 @@ export function Navbar() {
               >
                 <Link
                   to="/reservations"
-                  onClick={() => setOpen(false)}
+                  onClick={handleMobileLinkClick}
                   className="inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.2em] border border-amber-gold text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500"
                 >
                   {t('navbar.bookTable')}
