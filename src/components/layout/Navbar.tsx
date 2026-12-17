@@ -120,6 +120,19 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
 
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    function closeOnDesktop() {
+      if (desktop.matches) setOpen(false);
+    }
+
+    closeOnDesktop();
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
     function handleMenuKey(event: KeyboardEvent) {
       const toggle = mobileToggle.current;
       const menu = mobileNavigation.current;
@@ -193,7 +206,7 @@ export function Navbar() {
             </Link>
 
             {/* Blocco 2: Desktop nav (POSIZIONAMENTO ASSOLUTO AL CENTRO MATEMATICO) */}
-            <ul className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-6 xl:gap-10 w-max">
+            <ul className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-3 xl:gap-10 w-max">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
                   <NavLink
@@ -213,7 +226,7 @@ export function Navbar() {
             </ul>
 
             {/* Blocco 3: CTA + Lingue (Aggiunto z-10 per tenerlo sopra) */}
-            <div className="flex items-center justify-end gap-6 shrink-0 z-10">
+            <div className="flex items-center justify-end gap-3 xl:gap-6 shrink-0 z-10">
               
               <div className="hidden lg:flex gap-2 text-xs uppercase tracking-[0.2em] font-sans text-cream/50">
                 <button onClick={() => changeLanguage('it')} className={i18n.language === 'it' ? 'text-amber-gold' : 'hover:text-cream transition-colors'}>IT</button>
@@ -225,7 +238,7 @@ export function Navbar() {
 
               <Link
                 to="/reservations"
-                className="hidden lg:inline-flex items-center justify-center px-6 py-3 text-xs uppercase tracking-[0.2em] font-sans border border-amber-gold/60 text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500 whitespace-nowrap"
+                className="hidden lg:inline-flex items-center justify-center px-5 xl:px-6 py-3 text-xs uppercase tracking-[0.2em] font-sans border border-amber-gold/60 text-amber-gold hover:bg-amber-gold hover:text-espresso-950 transition-all duration-500 whitespace-nowrap"
               >
                 {t('navbar.book')}
               </Link>
@@ -274,12 +287,12 @@ export function Navbar() {
             animate="open"
             exit="closed"
             variants={drawerVariants}
-            className="mobile-menu-viewport fixed inset-x-0 top-0 z-40 touch-none overflow-hidden overscroll-none bg-espresso-950 lg:hidden"
+            className="mobile-menu-viewport no-scrollbar fixed inset-x-0 top-0 z-40 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-none border-t-[5rem] border-espresso-950 bg-espresso-950 md:border-t-[6rem] lg:hidden"
             id="mobile-navigation"
           >
             <motion.div
               variants={drawerContentVariants}
-              className="flex min-h-full flex-col items-center pt-20 pb-24 md:pt-24"
+              className="flex min-h-full flex-col items-center pb-6"
             >
               <nav
                 aria-label={t('navbar.mobileNavigationLabel')}

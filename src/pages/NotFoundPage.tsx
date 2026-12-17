@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-24 md:py-28">
       <div className="absolute inset-0 bg-espresso-950/80" />
 
       <div className="relative z-10 text-center px-6 max-w-2xl">

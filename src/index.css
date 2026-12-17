@@ -64,9 +64,9 @@
     height: 100vh;
   }
 
-  @supports (height: 100lvh) {
+  @supports (height: 100dvh) {
     .mobile-menu-viewport {
-      height: 100lvh;
+      height: 100dvh;
     }
   }
 

@@ -189,7 +189,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex gap-8"
+              className="flex flex-wrap justify-center gap-y-4 gap-x-[clamp(0.25rem,calc(50vw_-_9.75rem),2rem)]"
             >
               {RESTAURANT.social.map((s) => (
                 <a

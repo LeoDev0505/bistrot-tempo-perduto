@@ -96,7 +96,7 @@ export function Footer() {
             </ul>
 
             {/* Social */}
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-4">
+            <div className="mt-10 flex flex-wrap justify-center gap-y-4 gap-x-[clamp(0.25rem,calc(50vw_-_9.75rem),1.5rem)] md:justify-start md:gap-x-6">
               {RESTAURANT.social.map((s) => (
                 <a
                   key={s.label}
